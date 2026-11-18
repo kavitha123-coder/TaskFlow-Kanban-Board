@@ -159,3 +159,44 @@ footer {
         flex-direction: column;
     }
 }
+
+/* Week 2 - Task Action Buttons */
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.task-actions button {
+    padding: 7px 10px;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+.move-btn {
+    background: #5b5bd6;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.task-actions button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+/* Task List */
+.task-list {
+    min-height: 50px;
+}
+
+/* Empty task message */
+.empty-message {
+    color: #888;
+    font-size: 13px;
+    text-align: center;
+    padding: 15px 5px;
+}

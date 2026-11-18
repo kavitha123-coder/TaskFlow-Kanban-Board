@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow - Kanban Board</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -20,75 +22,48 @@
     <section class="add-task">
         <h2>Add New Task</h2>
 
-        <form>
-            <input type="text" placeholder="Enter your task">
+        <form id="addTaskForm">
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Enter your task"
+                aria-label="Task title"
+            >
 
-            <select>
-                <option>Low</option>
-                <option>Medium</option>
-                <option>High</option>
+            <select id="taskPriority" aria-label="Task priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
             </select>
 
-            <button type="button">+ Add Task</button>
+            <button type="submit">+ Add Task</button>
         </form>
     </section>
 
     <!-- Kanban Board -->
-    <main class="board">
+    <main class="board" id="taskBoard">
 
         <!-- To Do Column -->
-        <section class="column">
-            <h2>📝 To Do <span>(2)</span></h2>
-
-            <article class="task-card">
-                <h3>Learn HTML</h3>
-                <span class="priority priority-high">High</span>
-                <p>Due: Nov 10, 2026</p>
-            </article>
-
-            <article class="task-card">
-                <h3>Practice CSS</h3>
-                <span class="priority priority-medium">Medium</span>
-                <p>Due: Nov 12, 2026</p>
-            </article>
+        <section class="column" data-status="todo">
+            <h2>📝 To Do <span class="column-count">0</span></h2>
+            <div class="task-list"></div>
         </section>
 
         <!-- In Progress Column -->
-        <section class="column">
-            <h2>⚙️ In Progress <span>(2)</span></h2>
-
-            <article class="task-card">
-                <h3>Create Portfolio</h3>
-                <span class="priority priority-high">High</span>
-                <p>Due: Nov 15, 2026</p>
-            </article>
-
-            <article class="task-card">
-                <h3>Learn Flexbox</h3>
-                <span class="priority priority-low">Low</span>
-                <p>Due: Nov 17, 2026</p>
-            </article>
+        <section class="column" data-status="doing">
+            <h2>⚙️ In Progress <span class="column-count">0</span></h2>
+            <div class="task-list"></div>
         </section>
 
         <!-- Done Column -->
-        <section class="column">
-            <h2>✅ Done <span>(2)</span></h2>
-
-            <article class="task-card">
-                <h3>Install VS Code</h3>
-                <span class="priority priority-low">Low</span>
-                <p>Due: Nov 08, 2026</p>
-            </article>
-
-            <article class="task-card">
-                <h3>Create Project Folder</h3>
-                <span class="priority priority-medium">Medium</span>
-                <p>Due: Nov 08, 2026</p>
-            </article>
+        <section class="column" data-status="done">
+            <h2>✅ Done <span class="column-count">0</span></h2>
+            <div class="task-list"></div>
         </section>
 
     </main>
 
+    <!-- Footer -->
     <footer>
         <p>© 2026 TaskFlow | Built by Kavitha</p>
     </footer>
