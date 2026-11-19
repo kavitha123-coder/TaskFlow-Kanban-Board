@@ -200,3 +200,41 @@ footer {
     text-align: center;
     padding: 15px 5px;
 }
+/* Week 3 - Search and Import Tools */
+
+.task-tools {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+#searchTasks {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    flex: 1;
+    min-width: 200px;
+}
+
+#importTasksBtn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #5b57d9;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#importTasksBtn:hover {
+    background-color: #4642b8;
+}
+
+#importMessage {
+    width: 100%;
+    margin: 5px 0;
+    font-size: 14px;
+}

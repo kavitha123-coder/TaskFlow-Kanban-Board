@@ -7,7 +7,7 @@
 
 // 1. Store all tasks in an array
 
-const tasks = [
+let tasks = [
 
     {
         id: 1,
@@ -52,6 +52,22 @@ const tasks = [
     }
 
 ];
+// Week 3 - Load tasks from localStorage
+
+const savedTasks = localStorage.getItem("tasks");
+
+if (savedTasks !== null) {
+    tasks = JSON.parse(savedTasks);
+} else {
+    tasks = [
+        ...tasks
+    ];
+}
+// Week 3 - Save tasks to localStorage
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
 
 
 // 2. Get HTML elements
@@ -63,6 +79,12 @@ const taskTitle = document.getElementById("taskTitle");
 const taskPriority = document.getElementById("taskPriority");
 
 const taskBoard = document.getElementById("taskBoard");
+
+const searchTasks = document.getElementById("searchTasks");
+
+const importTasksBtn = document.getElementById("importTasksBtn");
+
+const importMessage = document.getElementById("importMessage");
 
 
 // 3. Define column order
@@ -80,7 +102,13 @@ function render() {
     });
 
     // Display tasks in their correct columns
-    tasks.forEach(task => {
+    const searchText = searchTasks.value.toLowerCase().trim();
+
+const filteredTasks = tasks.filter(task =>
+    task.title.toLowerCase().includes(searchText)
+);
+
+filteredTasks.forEach(task => {
 
         const column = document.querySelector(
             `[data-status="${task.status}"]`
@@ -211,6 +239,7 @@ taskForm.addEventListener("submit", function(event) {
 
     // Add task to array
     tasks.push(newTask);
+    saveTasks();
 
     // Clear input
     taskTitle.value = "";
@@ -262,6 +291,7 @@ taskBoard.addEventListener("click", function(event) {
             );
 
             tasks.splice(index, 1);
+            saveTasks();
 
             render();
 
@@ -291,8 +321,57 @@ taskBoard.addEventListener("click", function(event) {
     }
 
     // Update board
+    saveTasks();
     render();
 
+});
+
+// Week 3 - Import sample tasks
+
+importTasksBtn.addEventListener("click", async function() {
+
+    importMessage.textContent = "Loading tasks...";
+
+    try {
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos?_limit=5"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch tasks");
+        }
+
+        const data = await response.json();
+
+        const importedTasks = data.map((item, index) => ({
+            id: Date.now() + index,
+            title: item.title,
+            priority: "medium",
+            status: item.completed ? "done" : "todo"
+        }));
+
+        tasks.push(...importedTasks);
+
+        saveTasks();
+
+        render();
+
+        importMessage.textContent = "5 tasks imported successfully!";
+
+    } catch (error) {
+
+        importMessage.textContent =
+            "Unable to import tasks. Please check your internet connection and try again.";
+
+    }
+
+});
+
+// Week 3 - Live search
+
+searchTasks.addEventListener("input", function() {
+    render();
 });
 
 
