@@ -38,3 +38,11 @@ Kavitha S.S
 - Local Storage
 - CSS Grid
 - Flexbox
+
+## Live Demo
+[View TaskFlow Live](https://kavitha123-coder.github.io/TaskFlow-Kanban-Board/)
+
+## Run Locally
+1. Clone this repository.
+2. Open the project folder.
+3. Open `index.html` in your browser.
