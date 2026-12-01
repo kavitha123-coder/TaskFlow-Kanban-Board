@@ -17,3 +17,24 @@ A simple task management board built using HTML and CSS.
 
 ## Developer
 Kavitha S.S
+## Features
+- To Do, In Progress and Done columns
+- Six sample task cards
+- High, Medium and Low priority labels
+- Add, edit and delete tasks
+- Search and filter tasks
+- Import and export tasks
+- Task data persistence using Local Storage
+- Drag and drop tasks between columns
+- Visual highlight for drop target columns
+- Keyboard-accessible task movement
+- Responsive mobile design
+
+## Technologies
+- HTML5
+- CSS3
+- JavaScript
+- HTML Drag and Drop API
+- Local Storage
+- CSS Grid
+- Flexbox
