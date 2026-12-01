@@ -238,3 +238,65 @@ footer {
     margin: 5px 0;
     font-size: 14px;
 }
+/* WEEK 4: DRAG AND DROP STYLES */
+
+/* Show grab cursor on task cards */
+.task-card {
+  cursor: grab;
+}
+
+/* Change cursor while dragging */
+.task-card:active {
+  cursor: grabbing;
+}
+
+/* Style the card being dragged */
+.task-card.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+/* Highlight the target column */
+.column.drag-over {
+  background-color: #e0f2fe;
+  border: 2px dashed #0284c7;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+/* Keyboard focus visibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* Small mobile screen adjustments */
+@media (max-width: 375px) {
+  .board {
+    gap: 12px;
+    padding: 8px;
+  }
+
+  .task-card {
+    padding: 10px;
+  }
+
+  .column {
+    padding: 10px;
+  }
+}
+/* WEEK 4: Visually hidden accessibility text */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

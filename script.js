@@ -120,6 +120,8 @@ filteredTasks.forEach(task => {
         const card = document.createElement("article");
         card.className = "task-card";
         card.dataset.id = task.id;
+        // Week 4: Enable drag and drop
+        card.draggable = true;
 
         // Task title
         const title = document.createElement("h3");
@@ -302,6 +304,7 @@ taskBoard.addEventListener("click", function(event) {
     }
 
 
+
     // Move task between columns
     const currentIndex = statuses.indexOf(task.status);
 
@@ -319,12 +322,102 @@ taskBoard.addEventListener("click", function(event) {
         task.status = statuses[currentIndex + 1];
 
     }
+    // WEEK 4: Announce keyboard task movement
+
+if (action === "left" || action === "right") {
+  const announcement = document.getElementById("taskAnnouncement");
+
+  if (announcement) {
+    announcement.textContent =
+      `Task moved to ${task.status} column`;
+  }
+}
 
     // Update board
     saveTasks();
     render();
 
 });
+// WEEK 4: DRAG AND DROP FUNCTIONALITY
+
+taskBoard.addEventListener("dragstart", (event) => {
+  const card = event.target.closest(".task-card");
+
+  if (!card) return;
+
+  event.dataTransfer.setData("text/plain", card.dataset.id);
+  event.dataTransfer.effectAllowed = "move";
+
+  card.classList.add("dragging");
+});
+
+taskBoard.addEventListener("dragover", (event) => {
+  const column = event.target.closest(".column");
+
+  if (!column) return;
+
+  event.preventDefault();
+  event.dataTransfer.dropEffect = "move";
+});
+
+taskBoard.addEventListener("dragenter", (event) => {
+  const column = event.target.closest(".column");
+
+  if (!column) return;
+
+  event.preventDefault();
+  column.classList.add("drag-over");
+});
+
+taskBoard.addEventListener("dragleave", (event) => {
+  const column = event.target.closest(".column");
+
+  if (!column) return;
+
+  if (!column.contains(event.relatedTarget)) {
+    column.classList.remove("drag-over");
+  }
+});
+
+taskBoard.addEventListener("drop", (event) => {
+  const column = event.target.closest(".column");
+
+  if (!column) return;
+
+  event.preventDefault();
+
+  const taskId = event.dataTransfer.getData("text/plain");
+
+  const task = tasks.find((task) => task.id == taskId);
+
+  if (!task) return;
+
+  task.status = column.dataset.status;
+  // Announce task movement for screen readers
+const announcement = document.getElementById("taskAnnouncement");
+
+if (announcement) {
+  announcement.textContent =
+    `Task moved to ${column.dataset.status} column`;
+}
+
+  saveTasks();
+  render();
+});
+
+taskBoard.addEventListener("dragend", () => {
+  clearDragStyles();
+});
+
+function clearDragStyles() {
+  document.querySelectorAll(".task-card").forEach((card) => {
+    card.classList.remove("dragging");
+  });
+
+  document.querySelectorAll(".column").forEach((column) => {
+    column.classList.remove("drag-over");
+  });
+}
 
 // Week 3 - Import sample tasks
 
